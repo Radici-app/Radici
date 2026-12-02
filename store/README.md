@@ -57,4 +57,4 @@ Promemoria: finché le notifiche push del server sono spente, l'app li programma
 - [ ] Authentication → provider **Apple** abilitato.
 - [ ] Cloud Messaging → chiave **APNs** caricata.
 - [ ] Authentication → Impostazioni → Domini autorizzati: `radici-app.github.io` presente (già usato oggi dal sito).
-- [ ] Più avanti (facoltativo): piano Blaze + Cloud Functions, poi "Invio notifiche attivo" nel gestionale. Nel frattempo i promemoria locali funzionano già.
+- [ ] Più avanti (facoltativo): programma notifiche su Cloudflare (`notifiche-cloudflare/`), poi "Invio notifiche attivo" nel gestionale. Nel frattempo i promemoria locali funzionano già.
