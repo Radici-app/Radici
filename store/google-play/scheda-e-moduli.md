@@ -139,13 +139,13 @@ Dati **raccolti** (nessuno è **condiviso** con terze parti: Firebase/Google agi
 
 | Categoria → tipo | Obbligatorio o facoltativo | Finalità |
 |---|---|---|
-| Informazioni personali → **Nome** | Obbligatorio | Funzionalità dell'app, Gestione dell'account |
+| Informazioni personali → **Nome** | Obbligatorio | Funzionalità dell'app, Gestione dell'account, **Pubblicità o marketing** (nome nel messaggio ai clienti assenti) |
 | Informazioni personali → **Indirizzo email** | Obbligatorio | Funzionalità dell'app, Gestione dell'account |
 | Informazioni personali → **ID utente** | Obbligatorio | Funzionalità dell'app, Gestione dell'account |
 | Informazioni personali → **Numero di telefono** | Obbligatorio | Funzionalità dell'app (il salone ti contatta per l'appuntamento) |
 | Foto e video → **Foto** | Facoltativo (foto profilo) | Funzionalità dell'app, Personalizzazione |
-| Attività nelle app → **Altre azioni** (prenotazioni, punti fedeltà) | Obbligatorio | Funzionalità dell'app |
-| ID dispositivo o altri ID → **ID dispositivo o altri ID** (codice per le notifiche) | Facoltativo | Funzionalità dell'app (promemoria) |
+| Attività nelle app → **Altre azioni** (prenotazioni, punti fedeltà) | Obbligatorio | Funzionalità dell'app, **Pubblicità o marketing** (data dell'ultimo appuntamento, per i clienti assenti) |
+| ID dispositivo o altri ID → **ID dispositivo o altri ID** (codice per le notifiche) | Facoltativo | Funzionalità dell'app (promemoria e avvisi), **Pubblicità o marketing** (promozioni, solo se accettate) |
 
 Non raccolti: posizione, dati finanziari, salute, messaggi, contatti, calendario (l'app crea l'evento ma non legge il calendario), audio, file, cronologia di navigazione, diagnostica, ID pubblicità.
 
