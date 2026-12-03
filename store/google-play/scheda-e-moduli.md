@@ -44,7 +44,7 @@ PRENOTA IN POCHI PASSI
 • La durata e il prezzo indicativo si calcolano da soli
 
 LE TUE PRENOTAZIONI SEMPRE CON TE
-• Consulta gli appuntamenti in programma e lo storico
+• Consulta i tuoi prossimi appuntamenti
 • Annulla una prenotazione se cambi programma
 • Aggiungi l'appuntamento al calendario del telefono
 
