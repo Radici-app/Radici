@@ -1,0 +1,28 @@
+{
+  "hosting": {
+    "site": "radici-app",
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      ".firebaserc",
+      ".git/**",
+      "**/.*",
+      "**/node_modules/**",
+      ".github/**",
+      "app-android/**",
+      "store/**",
+      "notifiche-cloudflare/**",
+      "*.md"
+    ],
+    "headers": [
+      {
+        "source": "**/*.@(html|js|webmanifest|json)",
+        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+      },
+      {
+        "source": "/",
+        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+      }
+    ]
+  }
+}
