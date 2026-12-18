@@ -280,7 +280,34 @@ input:focus{outline:none;border-color:var(--acc)}
 .kqta span{min-width:22px;text-align:center;font-weight:700}
 .kreq{border:0;border-radius:99px;padding:11px 20px;background:var(--pri);color:var(--onpri);font-weight:700;cursor:pointer}.kreq:disabled{opacity:.5;cursor:default}
 .calx{display:inline-flex;align-items:center;gap:6px;margin-top:10px;border:1.5px solid var(--line);background:none;color:var(--pri);font:inherit;font-weight:700;font-size:.85rem;border-radius:999px;padding:6px 12px;cursor:pointer}
+/* guida "Aggiungi a Home": animazione che si ripete ogni 6 secondi */
+.inst .instTab{display:flex;gap:8px;margin:12px 0 14px}
+.inst .instTab button{flex:1;padding:9px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--pri);font:inherit;font-weight:700;cursor:pointer}
+.inst .instTab button[aria-selected=true]{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.inst .tel{position:relative;width:200px;height:330px;margin:4px auto 12px;border:6px solid #2b2b2b;border-radius:30px;background:#fafaf7;overflow:hidden;text-align:left}
+.inst .tel-pagina{padding:14px 12px}
+.inst .tel-pagina.and{padding-top:52px}
+.inst .tel-riga{height:10px;border-radius:5px;background:#e3e1d8;margin:12px 0}
+.inst .tel-riga.corta{width:55%}
+.inst .tel-basso{position:absolute;left:0;right:0;bottom:0;height:40px;background:#f1f1f1;border-top:1px solid #ddd;display:flex;justify-content:space-around;align-items:center;color:#0a84ff;font-size:.95rem}
+.inst .tel-top{position:absolute;left:0;right:0;top:0;height:40px;background:#f1f1f1;border-bottom:1px solid #ddd;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:.75rem;color:#555}
+.inst .ico-cond,.inst .ico-punti{position:relative;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;color:#0a84ff}
+.inst .ico-punti{color:#333;font-size:1.2rem;font-weight:700}
+.inst .anel{position:absolute;inset:-5px;border-radius:50%;border:2px solid #0a84ff;opacity:0;animation:anel 6s infinite}
+@keyframes anel{0%{opacity:0;transform:scale(.5)}6%{opacity:1}18%{opacity:0;transform:scale(1.7)}100%{opacity:0}}
+.inst .foglio{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:14px 14px 0 0;box-shadow:0 -4px 14px rgba(0,0,0,.18);padding:8px 10px 12px;transform:translateY(100%);animation:foglio 6s infinite}
+@keyframes foglio{0%,22%{transform:translateY(100%)}32%,82%{transform:translateY(0)}92%,100%{transform:translateY(100%)}}
+.inst .menu{position:absolute;top:44px;right:8px;width:150px;background:#fff;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.2);padding:4px 0;opacity:0;transform:translateY(-8px);animation:menuGiu 6s infinite}
+@keyframes menuGiu{0%,22%{opacity:0;transform:translateY(-8px)}30%,82%{opacity:1;transform:translateY(0)}92%,100%{opacity:0;transform:translateY(-8px)}}
+.inst .riga{padding:8px 10px;font-size:.78rem;color:#222;border-radius:6px}
+.inst .evid{animation:evid 6s infinite;font-weight:700}
+@keyframes evid{0%,50%{background:transparent}58%,78%{background:#dfe8c8}86%,100%{background:transparent}}
+.inst .passi{text-align:left;font-size:.92rem;color:var(--pri);padding-left:20px;margin:6px 0 10px}
+.inst .passi li{margin-bottom:6px}
+.inst .nota{font-size:.8rem;color:var(--mute);margin:0 0 10px}
+@media(prefers-reduced-motion:reduce){.inst *{animation:none!important}.inst .foglio{transform:none}.inst .menu{opacity:1;transform:none}}
 </style>
+
 </head>
 <body>
 <div id="splash" role="status" aria-label="Caricamento">
@@ -434,6 +461,30 @@ window.ricresciRadici = function (el) { if (!el || !el.classList.contains('vivo'
  <p class="err" id="lErr" role="alert"></p>
 </div></div>
 <div class="calq" id="calq" hidden role="dialog" aria-modal="true" style="z-index:85"><div><h3>Aggiungere al calendario?</h3><p id="calqTxt"></p><div class="bt"><button class="si" id="calqSi">Sì, aggiungi a Google Calendar</button><button class="no" id="calqAltro" hidden>Uso un altro calendario (Samsung…)</button><button class="no" id="calqNo">No, grazie</button></div></div></div>
+<div class="calq" id="installa" hidden role="dialog" aria-modal="true" aria-labelledby="instT" style="z-index:88"><div class="inst">
+ <h3 id="instT">Metti Radici sulla schermata</h3>
+ <p>Così la trovi come le altre app. Si apre a tutto schermo e ti arrivano gli avvisi.</p>
+ <div class="instTab" role="tablist"><button type="button" role="tab" data-sis="ios" aria-selected="true">iPhone</button><button type="button" role="tab" data-sis="android" aria-selected="false">Android</button></div>
+ <div id="instIos">
+  <div class="tel" aria-hidden="true">
+   <div class="tel-pagina"><div class="tel-riga"></div><div class="tel-riga corta"></div><div class="tel-riga"></div></div>
+   <div class="tel-basso"><span>‹</span><span>›</span><span class="ico-cond"><span class="anel"></span><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>▢</span><span>⧉</span></div>
+   <div class="foglio"><div class="riga">Copia</div><div class="riga">Trova nella pagina</div><div class="riga evid">＋ Aggiungi a Home</div></div>
+  </div>
+  <ol class="passi"><li>Tocca il pulsante <b>Condividi</b>: il quadrato con la freccia, in basso.</li><li>Scorri e tocca <b>«Aggiungi a Home»</b>.</li><li>Tocca <b>«Aggiungi»</b> in alto a destra.</li></ol>
+  <p class="nota">Apri Safari e Radici da questa pagina. Poi usa l'icona sulla schermata: solo così arrivano le notifiche.</p>
+ </div>
+ <div id="instAnd" hidden>
+  <div class="tel" aria-hidden="true">
+   <div class="tel-top"><span>radici</span><span class="ico-punti"><span class="anel"></span>⋮</span></div>
+   <div class="tel-pagina and"><div class="tel-riga"></div><div class="tel-riga corta"></div><div class="tel-riga"></div></div>
+   <div class="menu"><div class="riga">Nuova scheda</div><div class="riga evid">Installa app</div><div class="riga">Impostazioni</div></div>
+  </div>
+  <ol class="passi"><li>Tocca i tre puntini <b>⋮</b> in alto a destra.</li><li>Scegli <b>«Installa app»</b> o <b>«Aggiungi a schermata Home»</b>.</li><li>Conferma con <b>«Installa»</b>.</li></ol>
+  <p class="nota">Dopo, apri Radici dall'icona sulla schermata: le notifiche arrivano anche con l'app chiusa.</p>
+ </div>
+ <div class="bt"><button class="si" id="instSubito" type="button" hidden>Installa ora</button><button class="si" id="instChiudi" type="button">Ho capito</button><button class="no" id="instMai" type="button">Non mostrare più</button></div>
+</div></div>
 <div class="calq" id="dlg" hidden role="dialog" aria-modal="true" style="z-index:90"><div><h3 id="dlgT"></h3><p id="dlgP"></p><div class="bt"><button class="si" id="dlgOk"></button><button class="no" id="dlgNo"></button></div></div></div>
 <div class="calq" id="prof" hidden role="dialog" aria-modal="true"><div>
  <h3>I tuoi dati</h3>

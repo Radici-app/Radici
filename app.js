@@ -755,10 +755,65 @@ window.riempiIcone(); try { history.replaceState({ r: 1 }, ''); } catch (e) {}
 mostraP('ph');
 if (!APP && 'serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 
+/* ---------- come si aggiunge alla schermata (sito sul telefono, non ancora installato): spiegazione animata ----------
+   Si apre da sola alla prima visita dal telefono. "Ho capito" la chiude per questa volta; "Non mostrare più" non la fa più vedere. */
+const SU_IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent), SU_TEL = SU_IOS || /Android/i.test(navigator.userAgent);
+const GIA_INSTALLATA = () => window.navigator.standalone === true || !!(window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+let installaEvento = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installaEvento = e; });
+function sceglieInstalla(s) {
+  document.querySelectorAll('#installa [data-sis]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.sis === s)));
+  $('instIos').hidden = s !== 'ios'; $('instAnd').hidden = s !== 'android';
+}
+function chiudeInstalla(per) {
+  $('installa').hidden = true;
+  try { if (per === 'sempre') localStorage.setItem('radiciInstallaNo', '1'); else sessionStorage.setItem('radiciInstallaOra', '1'); } catch (e) {}
+}
+function avviaGuidaInstalla(n = 0) {
+  if (APP || GIA_INSTALLATA() || !SU_TEL || !$('installa')) return;
+  try { if (localStorage.getItem('radiciInstallaNo') === '1' || sessionStorage.getItem('radiciInstallaOra') === '1') return; } catch (e) {}
+  /* aspetta che finiscano la presentazione e le altre finestre: riprova ogni 3 secondi */
+  if ($('splash') || ['dlg', 'calq', 'prof', 'login', 'viewer'].some(id => $(id) && !$(id).hidden)) { if (n < 40) setTimeout(() => avviaGuidaInstalla(n + 1), 3000); return; }
+  sceglieInstalla(SU_IOS ? 'ios' : 'android');
+  $('instSubito').hidden = SU_IOS || !installaEvento;
+  $('installa').hidden = false;
+}
+if ($('installa')) {
+  document.querySelectorAll('#installa [data-sis]').forEach(b => b.onclick = () => sceglieInstalla(b.dataset.sis));
+  $('instChiudi').onclick = () => chiudeInstalla('ora');
+  $('instMai').onclick = () => chiudeInstalla('sempre');
+  $('instSubito').onclick = async () => { if (!installaEvento) return; installaEvento.prompt(); try { await installaEvento.userChoice; } catch (e) {} installaEvento = null; chiudeInstalla('sempre'); };
+  setTimeout(() => avviaGuidaInstalla(), 5000);
+}
+
 /* ---------- notifiche push (app Android e iPhone): promemoria degli appuntamenti e messaggi del salone.
    Le invia il server (programma Cloudflare, notifiche-cloudflare/) secondo quanto deciso nella dashboard → Notifiche push.
    Qui l'app chiede il permesso, registra il telefono del cliente e apre la pagina giusta quando si tocca la notifica. ---------- */
-var PLUG = APP && window.Capacitor.Plugins ? window.Capacitor.Plugins.FirebaseMessaging || null : null;
+/* Sito nel browser o installato sulla schermata (Android e iPhone): stessa forma del plug-in dell'app, con le notifiche del browser.
+   Su iPhone le notifiche del sito funzionano solo dopo "Aggiungi a Home" (non dal browser Safari). */
+const VAPID_WEB = 'BJ32lj03FWt_BtvGHTp12rReI32Qvtfc8gela-5MFxn45exxX1aFzZ67LNHuLVQaXTFJRY0XQrZkmf85GIkMgS0';
+const IOS_BROWSER = /iPhone|iPad|iPod/i.test(navigator.userAgent) && !(window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches));
+function webPushAdatto() {
+  if (APP || IOS_BROWSER || !('serviceWorker' in navigator) || !('Notification' in window) || !('PushManager' in window)) return null;
+  let msgMod = null, messaging = null, primoMsg = true;
+  const stato = p => p === 'granted' ? 'granted' : p === 'denied' ? 'denied' : 'prompt';
+  return {
+    checkPermissions: async () => ({ receive: stato(Notification.permission) }),
+    requestPermissions: async () => ({ receive: stato(await Notification.requestPermission()) }),
+    getToken: async () => {
+      const reg = await navigator.serviceWorker.ready;
+      if (!msgMod) msgMod = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js');
+      if (!messaging) messaging = msgMod.getMessaging(fbApp);
+      if (primoMsg) { primoMsg = false; msgMod.onMessage(messaging, p => { const n = p.notification || {}; if (n.title || n.body) toast((n.title ? n.title + ' – ' : '') + (n.body || '')); }); }
+      const token = await msgMod.getToken(messaging, { vapidKey: VAPID_WEB, serviceWorkerRegistration: reg });
+      if (!token) throw new Error('nessun codice');
+      return { token };
+    },
+    createChannel: () => Promise.resolve(),
+    addListener: () => ({ remove() {} })
+  };
+}
+var PLUG = APP ? (window.Capacitor.Plugins ? window.Capacitor.Plugins.FirebaseMessaging || null : null) : webPushAdatto();
 var PUSH = null, pushPronto = false;
 /* Promemoria GRATIS (senza server): finché le notifiche push del server sono spente, l'app programma da sola i promemoria sul telefono */
 var LOC = APP && window.Capacitor.Plugins ? window.Capacitor.Plugins.LocalNotifications || null : null;
