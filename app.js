@@ -591,10 +591,10 @@ async function annullaRichiesta(pk) {
   catch (x) { avvisa(x && x.code === 'permission-denied' ? 'Questa richiesta non si può più annullare dall’app (forse è già stata pagata): chiedi in salone.' : 'Non riuscito. Controlla la connessione e riprova.'); }
 }
 const renderRegPac = () => { $('tRegK').innerHTML = PAC.html(pacCfg().regolamento, C, esc); };
-// Privacy e Termini si aprono direttamente sulla pagina web di Eurogestion (se c'è internet); senza rete si legge il testo nell'app
+// Privacy e Termini si aprono direttamente sulla pagina web di AMBITO SIMONE (se c'è internet); senza rete si legge il testo nell'app
 const apriLegale = p => {
   if (navigator.onLine === false) return false;
-  const a = document.createElement('a'); a.href = 'https://eurogestionradix.it/app/radici/' + (p === 'pv' ? 'privacy.html' : 'termini.html');
+  const a = document.createElement('a'); a.href = 'https://ambitosimone.it/app/radici/' + (p === 'pv' ? 'privacy.html' : 'termini.html');
   a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); return true;
 };
 const aggLegali = () => { $('tPriv').innerHTML = testoLegale(C.privacy || window.RADICI_SEED.privacy); $('tTerm').innerHTML = testoLegale(C.termini || window.RADICI_SEED.termini); };
