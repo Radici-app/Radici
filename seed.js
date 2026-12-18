@@ -156,7 +156,7 @@ Ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 ("GDPR") e del D.L
 
 ## 1. Titolare del trattamento
 {{svil_nome}}, con sede in {{svil_sede}}, P.IVA {{svil_piva}}. Email: {{svil_email}}.
-{{svil_nome}} sviluppa e gestisce l'app e il sito di prenotazione di {{nome}}, nell'ambito del servizio Radix Salon.
+{{svil_nome}} sviluppa e gestisce l'app e il sito di prenotazione di {{nome}}.
 {{nome}} (di seguito "il Salone") è l'attività presso cui prenoti: riceve i dati delle tue prenotazioni e del tuo profilo e li usa per eseguire i servizi richiesti e contattarti, come titolare autonomo per la gestione dei propri appuntamenti e clienti.
 
 ## 2. Quali dati trattiamo
@@ -215,7 +215,7 @@ Se le attivi, ricevi promemoria degli appuntamenti, avvisi del Salone e avvisi s
 Questa Informativa può essere aggiornata. La versione in vigore è sempre disponibile nell'app, nella sezione Profilo.`;
 
 window.RADICI_SEED.termini = `## Termini e condizioni d'uso
-Questi Termini regolano l'uso dell'app e del sito di prenotazione di {{nome}} (di seguito "il Salone"), forniti da {{svil_nome}}, P.IVA {{svil_piva}}, con sede in {{svil_sede}} (di seguito "lo Sviluppatore"), nell'ambito del servizio Radix Salon. Registrandoti e usando il servizio dichiari di averli letti e di accettarli.
+Questi Termini regolano l'uso dell'app e del sito di prenotazione di {{nome}} (di seguito "il Salone"), forniti da {{svil_nome}}, P.IVA {{svil_piva}}, con sede in {{svil_sede}} (di seguito "lo Sviluppatore"). Registrandoti e usando il servizio dichiari di averli letti e di accettarli.
 
 ## 1. Il servizio
 L'app permette di consultare i servizi e il listino, vedere gli orari disponibili, prenotare, consultare e annullare i propri appuntamenti e richiedere i pacchetti di servizi proposti dal Salone. Il servizio è gratuito. L'app non gestisce pagamenti: i servizi e i pacchetti si pagano direttamente in salone. I pacchetti seguono il regolamento dei pacchetti, consultabile nell'app.
@@ -268,8 +268,8 @@ Il Salone può aggiornare questi Termini. Le modifiche importanti ti verranno se
 ## 14. Legge applicabile e contatti
 Questi Termini sono regolati dalla legge italiana. Per le controversie con i consumatori è competente il foro del luogo di residenza o domicilio del consumatore. Per i servizi e gli appuntamenti rivolgiti al Salone: {{email}} – {{telefono}}. Per problemi tecnici dell'app e per la privacy scrivi allo Sviluppatore: {{svil_email}}.`;
 
-/* Chi sviluppa e fornisce l'app (servizio Radix Salon). Cambia solo se l'app è fornita da un'altra società (config.js → sviluppatore). */
-window.SVILUPPATORE = Object.assign({ nome: 'Eurogestion S.A.S. di Di Fiore Rosa', piva: '05812141215', sede: 'Via Argine 572, 80147 Napoli (NA)', email: 'info@eurogestionradix.it', sito: 'https://eurogestionradix.it' }, (window.APP && window.APP.sviluppatore) || {});
+/* Chi sviluppa e fornisce l'app. Cambia solo se l'app è fornita da un'altra società (config.js → sviluppatore). */
+window.SVILUPPATORE = Object.assign({ nome: 'AMBITO SIMONE (ditta individuale)', piva: '09880261210', sede: 'Via della Libertà 5, 80021 Afragola (NA)', email: 'info@ambitosimone.it', sito: 'https://ambitosimone.it' }, (window.APP && window.APP.sviluppatore) || {});
 
 /* Riempie i segnaposto con i dati del negozio; quelli mancanti restano evidenti */
 window.compilaLegale = (testo, c) => {
