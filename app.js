@@ -754,6 +754,12 @@ if (APP) {
 window.riempiIcone(); try { history.replaceState({ r: 1 }, ''); } catch (e) {}
 mostraP('ph');
 if (!APP && 'serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+/* sito installato: toccando una notifica arrivo subito alla pagina giusta (il service worker la mette nell'indirizzo) */
+{ const pagTocco = new URLSearchParams(location.search).get('pagina');
+  if (!APP && ['pm', 'pa', 'pf', 'ph', 'p1', 'pi'].includes(pagTocco)) {
+    try { history.replaceState(history.state, '', location.pathname); } catch (e) {}
+    setTimeout(() => vai(pagTocco), 1500);
+  } }
 
 /* ---------- come si aggiunge alla schermata (sito sul telefono, non ancora installato): spiegazione animata ----------
    Si apre da sola alla prima visita dal telefono. "Ho capito" la chiude per questa volta; "Non mostrare più" non la fa più vedere. */
